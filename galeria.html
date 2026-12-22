@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería · Cuadro Negro</title><meta name="description" content="Todas las fotos y videos de Cuadro Negro, para ver con calma.">
+<link rel="canonical" href="https://ibarraphotography23-maker.github.io/cuadro-negro/galeria.html"><meta property="og:type" content="website"><meta property="og:title" content="Galería · Cuadro Negro"><meta property="og:description" content="Todas nuestras fotos y videos, para ver con calma."><meta property="og:url" content="https://ibarraphotography23-maker.github.io/cuadro-negro/galeria.html"><meta property="og:image" content="https://ibarraphotography23-maker.github.io/cuadro-negro/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icono.svg"><link rel="stylesheet" href="estilo.css"></head>
+<body><div id="prog"></div><nav id="nav"></nav>
+<header class="top"><div class="eyebrow" id="cuenta"></div><h1 class="lines" style="margin-top:18px"><span class="l" style="--n:0"><span>Con calma.</span></span></h1><p>Todo nuestro trabajo en un solo lugar. Abre cualquier pieza y recorre el resto con las flechas, o activa la presentación y solo mira.</p></header>
+<div class="bar"><div id="tipo"></div><div id="cat"></div></div>
+<main style="padding:20px var(--pad) 120px"><div id="mos"></div></main>
+<footer></footer>
+<script src="datos.js"></script><script src="base.js"></script>
+<script>
+// intercala proyectos para que la galería no salga en bloques
+const todo=[],max=Math.max(...proyectos.map(p=>p.medios.length));
+for(let i=0;i<max;i++)proyectos.forEach(p=>p.medios[i]&&todo.push({...p.medios[i],p}));
+let T='',C='';
+const pon=()=>mosaico($('#mos'),todo.filter(m=>(!T||m.t===T)&&(!C||m.p.categoria===C)),true);
+const n=t=>todo.filter(m=>m.t===t).length;
+$('#cuenta').textContent=`${n('foto')} fotos · ${n('video')} videos · ${proyectos.length} proyectos`;
+tabs($('#tipo'),[['','Todo'],['foto','Fotos'],['video','Videos']],v=>{T=v;pon();vacio()});
+tabs($('#cat'),[['','Todas'],...[...new Set(proyectos.map(p=>p.categoria))].map(c=>[c,c])],v=>{C=v;pon();vacio()});
+function vacio(){if(!$('.pz',$('#mos')))$('#mos').innerHTML='<p style="color:var(--mut)">Aún no hay piezas con esta combinación. Prueba otro filtro.</p>'}
+pon();ver();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;pon()}});pinta();
+</script></body></html>

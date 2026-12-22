@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monkey Power · Cuadro Negro</title><meta name="description" content="Video promocional que cuenta la historia de la marca, del taller a las manos del cliente.">
+<link rel="canonical" href="https://ibarraphotography23-maker.github.io/cuadro-negro/p/monkey-power.html"><meta property="og:type" content="website"><meta property="og:title" content="Monkey Power · Cuadro Negro"><meta property="og:description" content="Video promocional que cuenta la historia de la marca, del taller a las manos del cliente."><meta property="og:url" content="https://ibarraphotography23-maker.github.io/cuadro-negro/p/monkey-power.html"><meta property="og:image" content="https://ibarraphotography23-maker.github.io/cuadro-negro/m/b918d9c9c4c8-s.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icono.svg"><link rel="stylesheet" href="../estilo.css"></head>
+<body data-raiz="../" data-slug="monkey-power"><div id="prog"></div><nav id="nav"></nav>
+<main id="pag"></main><footer></footer>
+<script src="../datos.js"></script><script src="../base.js"></script>
+<script>
+const k=proyectos.findIndex(p=>p.slug===document.body.dataset.slug),p=proyectos[k],sig=proyectos[(k+1)%proyectos.length];
+const items=p.medios.map(m=>({...m,p})),c=p.medios.find(m=>m.w>m.h)||p.medios[0];
+$('#pag').innerHTML=`<header class="pcover"><div class="bg">${c.t==='video'?`<video src="../${c.loop}" poster="../${c.mini}" autoplay muted loop playsinline></video>`:`<img src="../${c.src}" alt="">`}</div>
+<div><div class="eyebrow">${esc(p.categoria)} · ${esc(p.tipo)}</div><h1 class="lines" style="margin-top:14px"><span class="l" style="--n:0"><span>${esc(p.titulo)}</span></span></h1></div></header>
+<section class="ficha"><div>${p.descripcion?`<p class="rv">${esc(p.descripcion)}</p>`:''}<button class="btn solid rv" id="abrir" style="margin-top:${p.descripcion?30:0}px">Ver a pantalla completa <i>→</i></button></div>
+<dl><div class="rv"><dt class="eyebrow">Créditos</dt><dd>${esc(p.creditos)}</dd></div></dl>
+<dl>${p.colabora?`<div class="rv"><dt class="eyebrow">En colaboración con</dt><dd style="font-size:24px;font-weight:600;letter-spacing:-.02em">${aliado(p.colabora)}</dd></div>`:''}</dl></section>
+<section style="padding:0 var(--pad)"><div id="mos"></div></section>
+${p.testimonio?`<div class="quote rv">“${esc(p.testimonio)}”<small>${esc(p.titulo)}</small></div>`:''}
+<a class="next" href="${sig.slug}.html"><img src="../${sig.medios[0].mini}" alt=""><div><span class="eyebrow">Siguiente proyecto</span><h2>${esc(sig.titulo)}</h2></div></a>`;
+$('#abrir').onclick=()=>visor(items,0);
+mosaico($('#mos'),items);ver();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;mosaico($('#mos'),items)}});pinta();
+</script></body></html>
