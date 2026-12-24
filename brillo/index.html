@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brillo en casa</title>
+<meta name="claude:search" content="Juego familiar de tareas de casa. Cada persona tiene una figura de vinil 3D y una casa que limpia, repara, amuebla y agranda, de depa a mansión. En su teléfono están Actividades, Mercado, Juegos, Pagos de la casa, Banco, Clóset, Familia y Logros. Quien administra tiene una vista sencilla para revisar, poner tareas y recordarlas. Hay monedas, premios, ranking semanal, minijuegos de combinar y reparar, pagos compartidos con lo que ha aportado cada quien, voz que guía, música y un tutorial. También: chore tracker, reparto de quehaceres.">
+<meta name="description" content="Las tareas de la casa, convertidas en juego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc4dd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brillo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="vista"><p class="cargando">Brillo</p></main>
+<dialog id="hoja" aria-label="Detalle"></dialog>
+<dialog id="fiesta" aria-label="Celebración"></dialog>
+<dialog id="juego" aria-label="Juego"></dialog>
+<div id="guia" role="dialog" aria-modal="true" aria-labelledby="guia-t" hidden></div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
